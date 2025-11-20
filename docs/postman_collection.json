@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Anti-Fraud Video Agent API",
+    "description": "API collection for Anti-Fraud Video Agent system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Transaction Webhook",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"txn_123456\",\n  \"user_id\": \"user_789\",\n  \"amount\": 75000,\n  \"beneficiary_name\": \"John Doe\",\n  \"beneficiary_account\": \"1234567890\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/webhook/transaction",
+          "host": ["{{base_url}}"],
+          "path": ["webhook", "transaction"]
+        }
+      }
+    },
+    {
+      "name": "Initiate Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"txn_123456\",\n  \"user_id\": \"user_789\",\n  \"amount\": 75000,\n  \"beneficiary_name\": \"John Doe\",\n  \"beneficiary_account\": \"1234567890\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/transaction/initiate",
+          "host": ["{{base_url}}"],
+          "path": ["transaction", "initiate"]
+        }
+      }
+    },
+    {
+      "name": "Get Transaction Status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/transaction/txn_123456/status",
+          "host": ["{{base_url}}"],
+          "path": ["transaction", "txn_123456", "status"]
+        }
+      }
+    },
+    {
+      "name": "Get Metrics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/metrics",
+          "host": ["{{base_url}}"],
+          "path": ["metrics"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.antifraud-video-agent.com/v1"
+    },
+    {
+      "key": "api_key",
+      "value": "your_api_key_here"
+    }
+  ]
+}

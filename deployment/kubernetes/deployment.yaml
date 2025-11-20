@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anti-fraud-agent
+  labels:
+    app: anti-fraud-agent
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: anti-fraud-agent
+  template:
+    metadata:
+      labels:
+        app: anti-fraud-agent
+    spec:
+      containers:
+      - name: anti-fraud-agent
+        image: your-registry/anti-fraud-agent:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DEBUG
+          value: "false"
+        - name: DAILY_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-keys
+              key: daily-api-key
+        - name: IPROOV_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-keys
+              key: iproov-api-key
+        - name: PINDROP_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-keys
+              key: pindrop-api-key
+        - name: DEEPGRAM_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-keys
+              key: deepgram-api-key
+        - name: VAULT_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: vault-secret
+              key: token
+        - name: VAULT_URL
+          value: "http://vault-service:8200"
+        - name: LLM_MODEL
+          value: "grok-4"
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-keys
+              key: openai-api-key
+        - name: LANGCHAIN_TRACING_V2
+          value: "true"
+        - name: LANGCHAIN_ENDPOINT
+          value: "https://api.smith.langchain.com"
+        - name: LANGCHAIN_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-keys
+              key: langchain-api-key
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
